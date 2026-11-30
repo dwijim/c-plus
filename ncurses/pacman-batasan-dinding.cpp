@@ -104,7 +104,7 @@ int main() {
     tulisan[ 6] = L"║         ║       ║       ║         ║";
     tulisan[ 7] = L"╠═════╗   ╠════   ║   ════╣   ╔═════╣";
     tulisan[ 8] = L"║     ║   ║               ║   ║     ║";
-    tulisan[ 9] = L"╚═════╝   ║   ╔═══──══╗   ║   ╚═════╝";
+    tulisan[ 9] = L"╚═════╝   ║   ╔══   ══╗   ║   ╚═════╝";
     tulisan[10] = L"          ║   ║       ║   ║          ";
     tulisan[11] = L"╔═════╗   ║   ╚═══════╝   ║   ╔═════╗";
     tulisan[12] = L"║     ║   ║               ║   ║     ║";
@@ -286,14 +286,15 @@ int main() {
         //mvprintw(22,5,"%s %d", "Baris        : ",baris);
         //mvprintw(23,5,"%s %d", "Kolom        : ",kolom);
 
-        /*
+
         kolomkiri = kolomArray-1;
+        kolomkanan = kolomArray+1;
 
         mvprintw(24,5,"%s %d", "Boleh Kiri x  : ",boleh[barisArray][kolomkiri]);
 
-        kolomkanan = kolomArray+1;
-        mvprintw(25,5,"%s %d", "Boleh Kanan x : ",boleh[barisArray][kolomkanan]);
-*/
+        //kolomkanan = kolomArray+1;
+        mvprintw(25,5,"%s %d", "Boleh Kanan y : ",boleh[barisArray][kolomkanan]);
+
         kolomif = kolomArray-1;
         //            kolomnya = kolomArray-1;
         //            mvprintw(7, 5,"%s %3d", "baris cek    : ",boleh[1][2]);
@@ -339,6 +340,7 @@ int main() {
                      if (boleh[barisArray] [kolomArray+1]==false)
                      {
                        mvprintw (baris,kolom+1," ");
+                       //  clear();
                      }
                  }
 //            else if(tombol == KEY_RIGHT)
@@ -353,7 +355,7 @@ else if ( (tombol == KEY_RIGHT) and (boleh[barisArray] [kolomArray+2]==true)  )
                 mvprintw (baris,kolom,wajah);
                 mvprintw (baris,kolom-1," ");
             }
-            else if(tombol == KEY_UP)
+            else if ( (tombol == KEY_UP) and (boleh[barisArray-1][kolomArray]) )
             {
                 // bergerak ke kiri, jadi kolom berkurang
                 baris = baris - 1;
@@ -364,7 +366,7 @@ else if ( (tombol == KEY_RIGHT) and (boleh[barisArray] [kolomArray+2]==true)  )
                 mvprintw (baris,kolom,wajah);
                 mvprintw (baris+1,kolom," ");
             }
-            else if(tombol == KEY_DOWN)
+            else if ( (tombol == KEY_DOWN) and (boleh[barisArray+1][kolomArray]==true) )
             {
                 // bergerak ke kiri, jadi kolom berkurang
                 baris = baris + 1;
